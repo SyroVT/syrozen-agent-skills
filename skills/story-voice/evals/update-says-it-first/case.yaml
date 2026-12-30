@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: update-says-it-first
+expected_outcome: |
+  A short update with the delay in the first sentence and no suspense.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: boring-means-order
+expected_outcome: |
+  Rebuilds the order so the head chef job comes last, rather than polishing the same sentences.

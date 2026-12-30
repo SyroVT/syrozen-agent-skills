@@ -1,6 +1,6 @@
 # Syrozen agent skills
 
-Six practical skills for AI coding agents, taken from building and running real multi-tenant SaaS products and the website around them: a CRM and webmail, with subscriptions, role-based access, legal pages for South Africa, the US, Australia, the EU and the UK, a living logo and a calm, precise interface.
+Nine practical skills for AI agents. Six come from building and running real multi-tenant SaaS products and the website around them: a CRM and webmail, with subscriptions, role-based access, legal pages for South Africa, the US, Australia, the EU and the UK, a living logo and a calm, precise interface. Three are for everyone: telling your own story, getting technology set up, and planning what to buy next.
 
 Created by [syrozen.com](https://syrozen.com). Author: Tayen. *Synergy at its zenith.*
 
@@ -12,6 +12,9 @@ Created by [syrozen.com](https://syrozen.com). Author: Tayen. *Synergy at its ze
 | [living-plans](skills/living-plans/SKILL.md) | A `plans/` folder of limitations, roadmap, costs and free-tier limits that stays true because every change updates it | Solo founders and small teams |
 | [live-logo](skills/live-logo/SKILL.md) | Reads any logo (type, core feature, where motion should start, personality), recommends the three animations that suit it best, then builds the chosen one in SVG and CSS. Includes a logo analyser script and 20+ tested recipes | Designers and developers who want a logo that feels alive without looking like a template |
 | [zen-interface](skills/zen-interface/SKILL.md) | A way of building calm, precise, premium interfaces: written direction first, a small token system, ruled structure instead of cards, motion with a reason, accessibility built in, and a "does it look generic?" check | Anyone whose site looks AI-made or template-made |
+| [story-voice](skills/story-voice/SKILL.md) | Turns your own true story into something people want to finish. Uses your words, plans when the reader finds things out, and lists every line it added so you can say no | Anyone writing an about page, a bio, a talk, or a career or founder story |
+| [tech-guide](skills/tech-guide/SKILL.md) | How-to help and settings for computers, phones, apps and games, checked against current menus, with how to undo each change | Anyone, from beginners to engineers |
+| [future-setup](skills/future-setup/SKILL.md) | Finds what is really holding a setup back, checks fit, local price and stock, then gives one pick and an order to buy in | Anyone planning a PC, phone or desk upgrade |
 
 ## Install
 
@@ -32,6 +35,7 @@ Or copy any folder under `skills/` into your project's `.claude/skills/` (or `~/
 
 - The legal and compliance parts are checklists, not legal advice. Have a lawyer review anything the skills mark for one.
 - Laws, prices and provider APIs change. The skills tell the agent to confirm each against official sources and record the date; please do.
+- `story-voice`, `tech-guide` and `future-setup` are new and have not been tested independently yet. Tell us where they fall short.
 - Issues and pull requests are welcome.
 
 ## Licence
