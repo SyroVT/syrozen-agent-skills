@@ -44,8 +44,8 @@ echo "- Background items: $(find "$HOME/Library/LaunchAgents" /Library/LaunchAge
 IF=$(route -n get default 2>/dev/null | awk '/interface:/{print $2}'); GW=$(route -n get default 2>/dev/null | awk '/gateway:/{print $2}')
 PORT=$(networksetup -listallhardwareports 2>/dev/null | awk -v d="$IF" '/Hardware Port/{sub(/.*: /,""); p=$0} $1=="Device:" && $2==d {print p}'); echo "- Network: ${PORT:-VPN, other or none} (${IF:-no connection})"
 if scutil --nc list 2>/dev/null | grep -q '(Connected)' || scutil --dns 2>/dev/null | grep -q '127\.0\.2\.' || case "$IF" in utun*|ipsec*|ppp*) true;; *) false;; esac; then flag INFO "A VPN or tunnel is active. It can change speed, ping and DNS"; fi
-try10() { [ -z "$2" ] && return; r=$(ping -c 10 -i 0.3 "$2" 2>/dev/null); n=$(echo "$r" | awk '/packets transmitted/{print $4}'); echo "- $1 ping: ${n:-0} of 10 answered, worst $(echo "$r" | awk -F/ '/^round-trip|^rtt/{print $6}') ms"; [ "${n:-0}" -lt 9 ] && flag INFO "$1 answered ${n:-0} of 10 pings. Some devices ignore pings, so confirm it"; }
-try10 Router "$GW"; try10 Internet 1.1.1.1
+try10() { [ -z "$2" ] && return; r=$(ping -c 10 -i 0.3 "$2" 2>/dev/null); n=$(echo "$r" | awk '/packets transmitted/{print $4}'); n=${n:-0}; w=$(echo "$r" | awk -F/ '/^round-trip|^rtt/{print $6}'); echo "- $1 ping: $n of 10 answered${w:+, worst $w ms}"; }
+try10 Router "$GW"; A=$n; try10 Internet 1.1.1.1; if [ "$n" -lt 9 ]; then flag INFO "Internet answered $n of 10 pings${GW:+, router $A}. Some networks ignore pings, so confirm it"; fi
 dscacheutil -q host -a name example.com 2>/dev/null | grep -q address || flag HIGH "Names are not resolving (DNS)"
 PAN=$(find /Library/Logs/DiagnosticReports -name '*.panic' -mtime -14 2>/dev/null | wc -l | tr -d ' ')
 [ "$PAN" -gt 0 ] && flag HIGH "System crashes (panics): $PAN in 14 days"

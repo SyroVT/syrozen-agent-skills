@@ -21,7 +21,7 @@ function run(source, { home = temp(), bin, shell = 'bash' } = {}) {
 }
 const scan = windows ? 'scan-windows.ps1' : mac ? 'scan-mac.sh' : 'scan-linux.sh';
 const watch = windows ? 'watch-windows.ps1' : 'watch-unix.sh';
-const broken = /command not found|syntax error|parse error|no matches found|unexpected|integer expression|is not recognized|ParserError/i;
+const broken = /command not found|syntax error|parse error|no matches found|No such file|unexpected|integer expression|is not recognized|ParserError/i;
 
 test('every device playbook covers Windows, Mac and Linux', () => {
   for (const f of readdirSync(join(spark, 'playbooks')).filter((n) => !/^(code|web-and-cloud|phone-and-mac|servers-and-databases)/.test(n))) {
@@ -81,7 +81,7 @@ test('Linux scan finds every planted fault, including from before the last resta
   const bin = pretend({
     ping, getent: 'exit 2', last: "echo 'reboot   system boot  6.1  Mon Dec 1 10:00 - crash (1+02:00)'", systemctl: "echo 'demo.service loaded failed failed Demo'", rfkill: "printf '0: phy0: Wireless LAN\\n\\tSoft blocked: yes\\n'",
     'systemd-detect-virt': '[ "$1" = -cq ] && exit 1; echo none; exit 1',
-    journalctl: `case "$*" in *_TRANSPORT=kernel*) printf 'Out of memory: Killed process 1\\nnvme0n1: I/O error, dev nvme0n1\\nmce: [Hardware Error]: Machine check\\nNVRM: Xid 79\\niwlwifi: Direct firmware load for x failed\\nKernel panic - not syncing\\n';; esac`,
+    journalctl: `case "$*" in *_TRANSPORT=kernel*) printf 'Out of memory: Killed process 1\\nnvme0n1: I/O error, dev nvme0n1\\nmce: [Hardware Error]: Machine check events logged\\nnvme nvme0: Shutdown timeout set to 10 seconds\\nplatform regulatory.0: Direct firmware load for regulatory.db failed\\nI/O error, dev sr0\\nNVRM: Xid 79\\niwlwifi: Direct firmware load for x failed\\nKernel panic - not syncing\\n';; esac`,
     coredumpctl: "for i in 1 2 3; do echo 'Mon 2026-12-01 10:00:00 UTC 100 1000 1000 SIGSEGV present /usr/bin/demo-app 1M'; done",
     lspci: "printf '01:00.0 VGA compatible controller: Test GPU\\n\\tKernel modules: test\\n02:00.0 Network controller: Test\\n\\tKernel driver in use: net\\n'",
     ip: `case "$*" in route) echo 'default via 10.0.0.1 dev wg0 proto static';; *) echo 'wg0 UNKNOWN';; esac`,
@@ -89,5 +89,5 @@ test('Linux scan finds every planted fault, including from before the last resta
     lsblk: `case "$*" in *TYPE*) echo crypt;; *MODEL*) echo '500G 0 TEST SSD';; *) echo sda;; esac`,
   });
   const { out } = run(script('scan-linux.sh'), { bin });
-  for (const re of [/HIGH\] Ran out of memory/, /HIGH\] Drive errors/, /HIGH\] Hardware errors/, /HIGH\] System crashes/, /Graphics driver errors/, /Device firmware missing/, /clean shutdown: 1/, /demo-app crashed 3 times/, /Failed services: demo\.service/, /no driver in use/, /switched off \(rfkill\)/, /VPN or tunnel/, /answered 6 of 10/, /Disk \/ is 95% full/, /inodes left/, /HIGH\] Names are not resolving/, /Drive: TEST SSD, SSD, 500G/, /Drive encryption: on/, /Graphics: Test GPU/]) assert.match(out, re);
+  for (const re of [/HIGH\] Ran out of memory/, /HIGH\] Drive errors.*: 1 log lines.*nvme0n1/, /firmware missing: 1 log/, /HIGH\] Hardware errors/, /HIGH\] System crashes/, /Graphics driver errors/, /Device firmware missing/, /clean shutdown: 1/, /demo-app crashed 3 times/, /Failed services: demo\.service/, /no driver in use/, /switched off \(rfkill\)/, /VPN or tunnel/, /answered 6 of 10/, /Disk \/ is 95% full/, /inodes left/, /HIGH\] Names are not resolving/, /Drive: TEST SSD, SSD, 500G/, /Drive encryption: on/, /Graphics: Test GPU/]) assert.match(out, re);
 });

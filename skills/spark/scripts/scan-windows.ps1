@@ -19,7 +19,7 @@ $gpus = @(Get-CimInstance Win32_VideoController)
 Fact ($gpus | ForEach-Object { "Graphics: $($_.Name), driver $($_.DriverVersion)$(if ($_.CurrentRefreshRate) { ", screen at $($_.CurrentRefreshRate) Hz" })" })
 $ram = @(Get-CimInstance Win32_PhysicalMemory)
 $total = [math]::Round($os.TotalVisibleMemorySize / 1MB, 1); $free = [math]::Round($os.FreePhysicalMemory / 1MB, 1)
-Fact "Memory: $total GB in $($ram.Count) module(s), running at $(($ram | Select-Object -First 1).ConfiguredClockSpeed) MT/s"
+Fact "Memory: $total GB in $($ram.Count) module(s)$(if (($ram | Select-Object -First 1).ConfiguredClockSpeed) { ", running at $(($ram | Select-Object -First 1).ConfiguredClockSpeed) MT/s" })"
 Fact "Board: $($board.Manufacturer) $($board.Product)"
 Fact "BIOS: $($bios.SMBIOSBIOSVersion)$(if ($bios.ReleaseDate) { ', ' + $bios.ReleaseDate.ToString('yyyy-MM-dd') })"
 $sb = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\SecureBoot\State').UEFISecureBootEnabled
@@ -42,7 +42,7 @@ if (Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Aut
 $new = (Get-CimInstance -Namespace root/wmi -ClassName BatteryStaticData | Select-Object -First 1).DesignedCapacity; $full = (Get-CimInstance -Namespace root/wmi -ClassName BatteryFullChargedCapacity | Select-Object -First 1).FullChargedCapacity
 if ($new -and $full) { $hp = [math]::Round($full / $new * 100); Now "Battery health: $hp% of new"; if ($hp -lt 60) { Flag 'MEDIUM' "Battery holds only $hp% of what it did when new" } }
 $bad = @(Get-CimInstance Win32_PnPEntity -Filter 'ConfigManagerErrorCode <> 0' | Where-Object { $_.ConfigManagerErrorCode -notin 22,45 })
-foreach ($b in ($bad | Select-Object -First 6)) { Flag 'MEDIUM' "Device problem: $($b.Name), code $($b.ConfigManagerErrorCode)" }
+foreach ($b in ($bad | Select-Object -First 6)) { Flag 'MEDIUM' "Device problem: $(if ($b.Name) { $b.Name } else { 'an unnamed device' }), code $($b.ConfigManagerErrorCode)" }
 if ($gpus | Where-Object { $_.Name -like '*Basic Display*' }) { Flag 'MEDIUM' 'Graphics driver is missing' }
 $mp = Get-MpComputerStatus; $av = @(Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntiVirusProduct | Select-Object -ExpandProperty displayName -Unique)
 Now "Antivirus: $(if ($av) { $av -join ', ' } else { 'not reported' })"
@@ -55,7 +55,7 @@ if ($net | Where-Object { "$($_.Name) $($_.InterfaceDescription)" -match 'WARP|V
 $png = New-Object System.Net.NetworkInformation.Ping
 function Try10($t) { $r = @(); 1..10 | ForEach-Object { try { $a = $png.Send($t, 1000); if ("$($a.Status)" -eq 'Success') { $r += $a.RoundtripTime } } catch {} }; $r }
 $gw = (Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Where-Object { $_.NextHop -ne '0.0.0.0' } | Sort-Object { $_.RouteMetric + $_.InterfaceMetric } | Select-Object -First 1).NextHop
-foreach ($t in @(@('Router', $gw), @('Internet', '1.1.1.1'))) { if ($t[1]) { $r = @(Try10 $t[1]); Now "$($t[0]) ping: $($r.Count) of 10 answered$(if ($r) { ", worst $(($r | Measure-Object -Maximum).Maximum) ms" })"; if ($r.Count -lt 9) { Flag 'INFO' "$($t[0]) answered $($r.Count) of 10 pings. Some devices ignore pings, so confirm it" } } }
+foreach ($t in @(@('Router', $gw), @('Internet', '1.1.1.1'))) { if ($t[1]) { $r = @(Try10 $t[1]); Now "$($t[0]) ping: $($r.Count) of 10 answered$(if ($r) { ", worst $(($r | Measure-Object -Maximum).Maximum) ms" })"; if ($t[0] -eq 'Router') { $routerOk = $r.Count } elseif ($r.Count -lt 9) { Flag 'INFO' "Internet answered $($r.Count) of 10 pings$(if ($gw) { ", router $routerOk" }). Some networks ignore pings, so confirm it" } } }
 $dns = $false; try { $dns = [bool][System.Net.Dns]::GetHostAddresses('example.com') } catch {}
 if (-not $dns) { Flag 'HIGH' 'Names are not resolving (DNS)' }
 $a0 = @{}; Get-Process | ForEach-Object { $a0[$_.Id] = $_.CPU }; Start-Sleep -Seconds 4; $n = [Environment]::ProcessorCount

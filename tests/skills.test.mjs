@@ -5,7 +5,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const skills = join(root, 'skills');
@@ -162,7 +162,7 @@ test('reconcile: asks when a column is unclear instead of guessing', () => {
   assert.match(run(d, 'debit-orders/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'b.csv', '--expected-cols', 'ref=client,amount=amount,date=when']).out, /EXPECTED 1/);
 });
 test('money and holidays', async () => {
-  const m = await import(join(skills, 'debit-orders/scripts/money.mjs'));
+  const m = await import(pathToFileURL(join(skills, 'debit-orders/scripts/money.mjs')).href);
   for (const [t, c] of [['R1 234,56', 123456], ['1,234.56', 123456], ['1.234,56', 123456], ['1,234', 123400], ['899', 89900], ['0.5', 50], ['-20.00', -2000], ['abc', null], ['', null]]) assert.equal(m.cents(t), c, t);
   for (const [d, h] of [['2026-04-03', true], ['2026-04-06', true], ['2026-08-10', true], ['2026-12-16', true], ['2026-12-17', false], ['2027-03-22', true], ['2027-03-26', true]]) assert.equal(m.holiday(m.day(d)), h, d);
   assert.equal(m.iso(m.parseDate('03/04/2026')), '2026-04-03'); assert.equal(m.parseDate('31/02/2026'), null);
