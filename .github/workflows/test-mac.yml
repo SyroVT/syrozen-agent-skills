@@ -1,0 +1,20 @@
+# Separate from test.yml because GitHub sometimes has no free Mac runner,
+# which marked good commits on main as failed.
+name: Mac tests
+on:
+  pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - run: node --test --test-reporter=spec tests/*.test.mjs
+        shell: bash
