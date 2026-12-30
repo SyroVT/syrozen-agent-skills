@@ -9,6 +9,15 @@ A repeatable audit of a business's websites and apps: security, site quality, pr
 
 This is a checklist, not legal advice. Say so in the report. A lawyer should review the terms, the privacy notice and anything marked **Needs a lawyer**.
 
+## Step 0: Get the facts first
+
+Run in the project folder: `node <this skill's folder>/scripts/brief.mjs`
+
+- It lists what to look up and what to ask. Look up first. Then send the user **every** question in one numbered message, with what happens without it, and wait.
+- Save answers with `--set id=value --from user` (or `--from <file>` where you found it), all in one run. Save only what you were told or found, never a guess.
+- Start only when it prints `READY`. To go on without an answer the user must say so: then `--skip id`. Pass on its heads-up first.
+- No shell? Read `brief.json` and follow the same rule by hand.
+
 ## Step 1: Find out what exists
 
 Before checking anything, build a picture of the business from the code, config, docs and any project notes you can read. Record each answer with where you found it:
@@ -21,7 +30,7 @@ Before checking anything, build a picture of the business from the code, config,
 - Which countries the business sells to or markets to (currency, language, tax settings, payment methods, wording on the site).
 - Existing legal pages (terms, privacy, cookies, accessibility, refunds) and existing security or access rules (README, SECURITY.md, contributing guide, AI assistant instructions file, role matrix).
 
-Anything you cannot find goes on the question list at the end. Do not guess it.
+Anything Step 0 did not settle and you cannot find goes on the question list at the end. Do not guess it.
 
 ## How to work
 
@@ -48,15 +57,15 @@ Do not skip a section because it was checked before: things change.
 
 ## Step 3: Deliver
 
-1. **A dated report file** with one table per section: item, label, result (**Pass**, **Fixed**, **Needs the owner**, **Needs a lawyer**, **Not applicable yet**, **Not checked**), evidence, and the fix or exact next step. Include the source and date for each law you confirmed.
+1. **A dated report file** with one table per section: item, label, result (**Pass**, **Fixed**, **Needs the owner**, **Needs a lawyer**, **Not applicable yet**, **Not checked**), evidence, and the fix or exact next step. Include the source and date for each law you confirmed. If the repo is public, keep this file out of it while security findings are open: save it in `.syrozen/`, which Git ignores.
 2. **The safe fixes** as one reviewable change.
 3. **Proposed wording** for any terms, privacy or accessibility changes, kept separate for the owner and their lawyer to approve.
 4. **One message to the owner** that:
    - leads with **every action they must take themselves**, in one list (add missing business details, register with a regulator, turn on 2FA, add DNS records, confirm prices, book a lawyer review);
-   - then gives **the questions you could not answer from the code**, each answerable in a word or a short line, with your best guess where you have one. Ask at least these when the answer wasn't found: full legal business name and legal form; registration number (or none); physical and postal address; contact email and phone for customers, privacy and accessibility; countries they sell to now and plan to; rough annual turnover band and number of customers (for size thresholds); VAT, GST or sales tax registrations; payment provider and whether it accepts foreign cards; prices, billing periods, trials and refund policy; services in use that aren't visible in the code; whether children could use the product; whether health, financial or other sensitive data is handled; who handles security incidents; whether 2FA is on for every admin account;
+   - then gives **only the questions that came up during the check** and that Step 0 did not settle, each answerable in a short line, with your best guess where you have one. Common ones: registration number and form; VAT, GST or sales tax registration; whether the payment provider accepts foreign cards; services in use that aren't visible in the code; whether children could use the product; whether health, financial or other sensitive data is handled;
    - ends with a short summary of what was fixed and what is still open, and says plainly that the report is not legal advice.
 5. **Once the owner answers**, update the report, the legal drafts and the fixes, and save the confirmed facts wherever the project keeps notes, so the next check starts from them.
 
 ## Using it without a skills-aware tool
 
-Any AI assistant can run this check. Paste this file, then the checklist file, into the chat and ask it to start with Step 1.
+Any AI assistant can run this check. Paste this file, then `brief.json` and the checklist file, into the chat and ask it to start with Step 0.

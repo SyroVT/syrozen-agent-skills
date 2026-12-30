@@ -4,25 +4,31 @@
     "name": "Tayen"
   },
   "metadata": {
-    "description": "Practical agent skills: full site checks, access control audits, payment webhooks, living plans, live logos, calm interfaces, true storytelling, tech how-to and upgrade planning. Created by syrozen.com.",
-    "version": "1.1.0"
+    "description": "Agent skills that ask for what they need before they start: launch, access, cost and agent safety checks for SaaS apps, South African debit orders, tech support for Windows, Mac and Linux, how-to help, upgrade planning, true storytelling, living plans, live logos and calm interfaces. Created by syrozen.com.",
+    "version": "1.2.0"
   },
   "plugins": [
     {
       "name": "syrozen",
-      "description": "Nine skills: full-site-check, route-access-audit, payment-webhook-safety, living-plans, live-logo, zen-interface, story-voice, tech-guide, future-setup.",
+      "description": "Fifteen skills: saas-launch-check, full-site-check, route-access-audit, payment-webhook-safety, abuse-cost-guard, support-access-check, agent-access-check, debit-orders, spark, tech-guide, future-setup, story-voice, living-plans, live-logo, zen-interface.",
       "source": "./",
       "strict": false,
       "skills": [
+        "./skills/saas-launch-check",
         "./skills/full-site-check",
         "./skills/route-access-audit",
         "./skills/payment-webhook-safety",
+        "./skills/abuse-cost-guard",
+        "./skills/support-access-check",
+        "./skills/agent-access-check",
+        "./skills/debit-orders",
+        "./skills/spark",
+        "./skills/tech-guide",
+        "./skills/future-setup",
+        "./skills/story-voice",
         "./skills/living-plans",
         "./skills/live-logo",
-        "./skills/zen-interface",
-        "./skills/story-voice",
-        "./skills/tech-guide",
-        "./skills/future-setup"
+        "./skills/zen-interface"
       ],
       "author": {
         "name": "Tayen"

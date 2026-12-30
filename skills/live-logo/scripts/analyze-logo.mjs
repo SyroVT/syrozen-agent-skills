@@ -1,16 +1,29 @@
 // Finds the parts of an SVG logo and where its core is.
 // Usage: node analyze-logo.mjs path/to/logo.svg
 // Needs Playwright (npm i -D playwright, then npx playwright install chromium).
-import { chromium } from 'playwright';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const svg = readFileSync(process.argv[2], 'utf8');
+const stop = (msg) => { console.error(msg); process.exit(2); };
+const file = process.argv[2];
+if (!file || !existsSync(file)) stop('Usage: node analyze-logo.mjs path/to/logo.svg');
+const svg = readFileSync(file, 'utf8');
+if (!/<svg[\s>]/i.test(svg)) stop('That file is not an SVG. Ask for the vector version of the logo.');
+// Look in the project you run this from first, then beside this script.
+let chromium;
+for (const from of [join(process.cwd(), 'package.json'), import.meta.url]) {
+  try { const pw = await import(pathToFileURL(createRequire(from).resolve('playwright')).href); chromium = pw.chromium ?? pw.default.chromium; break; } catch { /* try the next place */ }
+}
+if (!chromium) stop('NEEDS PLAYWRIGHT. Run: npm i -D playwright, then npx playwright install chromium. Or skip this and read the SVG by eye.');
 const browser = await chromium.launch();
 const page = await browser.newPage();
+await page.route('**/*', (r) => r.abort()); // a logo file should not call the internet
 await page.setViewportSize({ width: 1000, height: 1000 });
 await page.setContent(`<!doctype html><body style="margin:0">${svg}</body>`);
 // Draw it at a known size so every measurement is in the same screen pixels.
-await page.evaluate(() => { const s = document.querySelector('svg'); s.setAttribute('width', '800'); s.removeAttribute('height'); });
+await page.evaluate(() => { const s = document.querySelector('svg'); const w = parseFloat(s.getAttribute('width')), h = parseFloat(s.getAttribute('height')); if (!s.getAttribute('viewBox') && w && h) s.setAttribute('viewBox', `0 0 ${w} ${h}`); s.setAttribute('width', '800'); s.removeAttribute('height'); });
 
 const report = await page.evaluate(() => {
   const root = document.querySelector('svg');

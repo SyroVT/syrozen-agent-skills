@@ -1,3 +1,4 @@
-# Personal device profiles and notes. Keep these private.
+# Personal device profiles, notes and answers. Keep these private.
 .spark/
+.syrozen/
 *.local.md

@@ -9,6 +9,15 @@ Most serious bugs in multi-user apps are not clever exploits. They are a route t
 
 The browser is not a security boundary. A hidden button, a disabled field or a filtered list proves nothing. Only the check the server runs on every request counts.
 
+## Step 0: Get the facts first
+
+Run in the project folder: `node <this skill's folder>/scripts/brief.mjs`
+
+- It lists what to look up and what to ask. Look up first. Then send the user **every** question in one numbered message, with what happens without it, and wait.
+- Save answers with `--set id=value --from user` (or `--from <file>` where you found it), all in one run. Save only what you were told or found, never a guess.
+- Start only when it prints `READY`. To go on without an answer the user must say so: then `--skip id`. Pass on its heads-up first.
+- No shell? Read `brief.json` and follow the same rule by hand.
+
 ## Step 1: Learn the access model
 
 From the code and docs, write down:
@@ -66,6 +75,8 @@ Static reading misses things. Set up two tenants with fake data and a user for e
 Turn these into automated tests where the project has a test suite, so the matrix stays true.
 
 ## Step 6: Deliver
+
+A list of open holes is a map for an attacker. If the repo is public, keep the findings out of it until they are fixed: use chat or the `.syrozen/` folder, which Git ignores.
 
 1. The access matrix, written where the team and their AI tools will read it.
 2. A findings table: route, rule broken, severity (**High**: crosses tenants or escalates; **Medium**: wrong role within a tenant; **Low**: leaks minor detail), evidence, and the fix.

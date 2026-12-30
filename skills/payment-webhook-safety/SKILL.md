@@ -9,6 +9,15 @@ A payment webhook is a public URL that, when called, gives someone paid access. 
 
 Never make live payments while building or testing. Use the provider's test mode.
 
+## Step 0: Get the facts first
+
+Run in the project folder: `node <this skill's folder>/scripts/brief.mjs`
+
+- It lists what to look up and what to ask. Look up first. Then send the user **every** question in one numbered message, with what happens without it, and wait.
+- Save answers with `--set id=value --from user` (or `--from <file>` where you found it), all in one run. Save only what you were told or found, never a guess.
+- Start only when it prints `READY`. To go on without an answer the user must say so: then `--skip id`. Pass on its heads-up first.
+- No shell? Read `brief.json` and follow the same rule by hand.
+
 ## Step 1: Map the money flow
 
 Write down, citing `file:line`:
@@ -25,7 +34,7 @@ Work through each item. Every one is a real way money and access drift apart.
 
 1. **Verify the signature first**, on the **raw request body**, before parsing JSON or touching the database. Use the provider's method from [references/providers.md](references/providers.md), compare in constant time, and return 401 on failure. A handler that parses first and verifies later, or verifies a re-serialised body, is broken.
 2. **Reject stale events** where the provider signs a timestamp (Stripe, Paddle): refuse anything outside the tolerance window.
-3. **Process each event once.** Store a unique key per event (the provider's event id, or event type plus reference) with an insert that fails on duplicates, and stop if it already exists. Providers retry, and attackers replay.
+3. **Process each event once.** Store a unique key per event (the provider's event id, or event type plus reference) with an insert that fails on duplicates. Providers retry, and attackers replay. Save the key **and** the account change in one database transaction. If that isn't possible, store the key as "received", mark it "done" at the end, and skip only events that are done. A key saved on its own loses the payment if the handler crashes next, because the retry looks like a duplicate.
 4. **Check amount and currency** against what the server expected for that account and plan. A payment for less, or in another currency, must not grant the plan. Record it for the owner instead.
 5. **Find the account from data you stored**, not from free text in the event. Match on the subscription, customer or checkout id saved when the checkout was created. Treat metadata as a hint, and confirm it against your records.
 6. **Handle events arriving out of order.** A renewal can arrive before the subscription-created event. When the state matters, fetch the current subscription from the provider's API rather than trusting the order of webhooks.
@@ -61,6 +70,7 @@ In test mode, prove each of these with a request and its result:
 
 - a correctly signed event activates the plan;
 - the same event sent twice changes nothing the second time;
+- a handler that fails halfway leaves nothing behind, and the provider's retry then works;
 - a tampered body or wrong signature gets 401 and changes nothing;
 - a payment for less, or in another currency, does not activate the plan;
 - an event for an unknown customer is ignored safely;

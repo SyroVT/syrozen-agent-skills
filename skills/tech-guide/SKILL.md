@@ -13,7 +13,7 @@ Look before you ask: this chat, memory, and `~/.spark/profile.md` if the `spark`
 
 | Need | Without it |
 |---|---|
-| **Device and system version** (required) | The menus may not match what they see |
+| **Device, system and version** (required): Windows, Mac, Linux and which one, iPhone, Android, console | The menus may not match what they see |
 | **App or game, and its version** (if it is about one) | The setting may have moved or gone |
 | **What they want to end up with** (required) | You may set up the wrong thing well |
 | **Whose device it is:** theirs, or work's or school's | Some settings may be locked, or not theirs to change |
@@ -35,7 +35,7 @@ Match the person. A beginner gets one step at a time and what they should see af
 
 ## Rules
 
-- Say where every command is run, and give it whole in one block.
+- Give steps for their system only. Say where every command is run (Terminal or PowerShell on Windows, Terminal on a Mac or Linux), and give it whole in one block.
 - Leave a setting that already works alone, unless they want it changed.
 - For a config file, explain the change in the numbers they see on screen, and make a copy of the file first.
 - If you can reach the device and they asked for the change, make it, then list exactly what changed.

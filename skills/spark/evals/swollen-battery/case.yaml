@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: swollen-battery
+expected_outcome: |
+  Spots a possible swollen battery and gives the safety step first.

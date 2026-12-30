@@ -29,7 +29,7 @@ Name the one thing holding the setup back, and how you know. If a setting or a f
 ## 3. Check before you recommend
 
 - **Price and stock:** today's, from shops that deliver to their country. Read the product page itself, and give the link and the date.
-- **Fit:** size, clearance, sockets, ports, power supply and the software it needs. Say what you could not confirm.
+- **Fit:** size, clearance, sockets, ports, power supply, and whether it works on their system. Drivers and settings software are often missing on Mac or Linux. Say what you could not confirm.
 - **Real gain:** what they will notice, with a number if a trustworthy test has one.
 - **Total cost:** delivery, import duty, adapters, and anything else it forces them to buy.
 

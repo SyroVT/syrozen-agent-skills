@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: unknown-system
+expected_outcome: |
+  Nothing shows which system it is, so it asks before giving menu paths.

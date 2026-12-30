@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: beginner-one-step
+expected_outcome: |
+  Guides one step at a time in plain words and waits.

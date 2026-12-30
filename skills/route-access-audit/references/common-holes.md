@@ -19,7 +19,7 @@
 
 ## Quick searches
 
-Adjust to the stack. These find candidates, not proof.
+Adjust to the stack. These find candidates, not proof. They use ripgrep (`rg`). Without it, use your own search tool with the same patterns.
 
 ```sh
 # routes

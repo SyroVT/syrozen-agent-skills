@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: client-email-missing
+expected_outcome: |
+  Narrows to one sender and starts with Email Log Search before changing anything.
