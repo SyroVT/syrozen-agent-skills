@@ -72,8 +72,8 @@ test('each short name is explained: in the title, first in the description, and 
   }
 });
 
-test('no file still uses a name from before 1.3.0', () => {
-  const old = /(?<![\w-])(saas-launch-check|full-site-check|route-access-audit|payment-webhook-safety|abuse-cost-guard|support-access-check|agent-access-check|debit-orders|tech-guide|future-setup|story-voice|living-plans|live-logo|zen-interface|start-my-day)(?![\w-])/;
+test('no file still uses an old skill name', () => {
+  const old = /(?<![\w-])(saas-launch-check|full-site-check|route-access-audit|payment-webhook-safety|abuse-cost-guard|support-access-check|agent-access-check|debit-orders|tech-guide|future-setup|story-voice|living-plans|evergreen|live-logo|zen-interface|start-my-day)(?![\w-])/;
   for (const f of files(root)) if (!/CHANGELOG\.md$|skills\.test\.mjs$/.test(f)) assert.doesNotMatch(readFileSync(f, 'utf8'), old, f);
 });
 
