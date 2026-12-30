@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: leaves-work-out-while-on-leave
+expected_outcome: |
+  Shows where both goals stand, lists the to-do they set themselves, leaves out the accepted work meetings because they are on leave and says so in one line, and does not list the adverts.

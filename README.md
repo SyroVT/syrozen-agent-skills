@@ -38,7 +38,7 @@ Created by [syrozen.com](https://syrozen.com). Author: Tayen. *Synergy at its ze
 
 | Name | What it does | Who it helps |
 | --- | --- | --- |
-| [Dawn](skills/dawn/SKILL.md) | One screen each morning: what you promised and by when, today's meetings, your focus time as timed steps with links, and one open source issue worth picking up. Reads only, never sends or moves anything | Anyone juggling meetings, promises and something they are studying or building |
+| [Dawn](skills/dawn/SKILL.md) | One screen each morning: where your goals stand, what you promised and by when, your own to-dos, today's meetings, your focus time as timed steps with links, and one open source issue worth picking up. Reads only, never sends or moves anything | Anyone juggling meetings, promises and something they are studying or building |
 | [Scout](skills/scout/SKILL.md) | Finds what changed in AI and cloud that affects you, repos and market gaps worth a look, and which of your own agents need fixing. Drops the rest | Anyone who builds with AI and can't read all the news |
 
 ### Build and tell
