@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: honest-about-gaps
+expected_outcome: |
+  Says one post is not enough to call it a gap, names LessonPay as an existing answer, says what evidence is missing, and does not claim that nobody solves it.
