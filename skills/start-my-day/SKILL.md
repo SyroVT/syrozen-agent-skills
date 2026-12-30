@@ -53,7 +53,7 @@ Turn today's entry into timed steps that add up to the block, no more.
 
 One repo, one issue. Skip this if the profile has no open source section. Check all of this today, because issues go stale in hours:
 
-1. The issue is open, nobody is assigned, and no open pull request already covers it. Search pull requests for the issue number and for its key words.
+1. The issue is open, nobody is assigned, and no open pull request already covers it. Search pull requests for the issue number and for its key words. Do this first, because reporters often open the fix themselves within hours.
 2. The project merged work from outsiders in the last 90 days.
 3. You read its contributing guide and its rules on AI help.
 4. It fits the time they have.
