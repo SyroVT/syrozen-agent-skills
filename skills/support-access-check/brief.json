@@ -1,0 +1,42 @@
+{
+ "skill": "support-access-check",
+ "fields": [
+  {
+   "id": "support_access",
+   "need": "required",
+   "ask": "How does your team see or change a customer's account today (log in as them, an admin page, the database, or asking for their password)?",
+   "find": "routes or pages named impersonate, login-as, admin, support"
+  },
+  {
+   "id": "who_can",
+   "need": "required",
+   "ask": "Who may do it, and who approves it?",
+   "without": "I can report what the code allows, not whether that is what you meant."
+  },
+  {
+   "id": "customer_told",
+   "need": "required",
+   "ask": "Do customers know, and can they see when it happens?",
+   "find": "terms, privacy notice, help pages",
+   "without": "I will not check what your terms and notices promise."
+  },
+  {
+   "id": "ticket_system",
+   "need": "optional",
+   "ask": "Which support or ticket system do you use?",
+   "without": "access cannot be tied to a ticket number."
+  },
+  {
+   "id": "test_env",
+   "need": "required",
+   "ask": "Where can I run the app with fake data (local, preview or staging)?",
+   "find": "README, package.json scripts, docker-compose files",
+   "without": "findings come from reading the code only, not from proving them."
+  },
+  {
+   "id": "may_fix",
+   "need": "required",
+   "ask": "Should I fix what is safe in the code, or only report?"
+  }
+ ]
+}

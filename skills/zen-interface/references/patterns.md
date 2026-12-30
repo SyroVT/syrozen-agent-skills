@@ -24,8 +24,18 @@ Small, tested building blocks. They assume the tokens in [tokens.css](tokens.css
 .nav-inner nav{margin-left:auto}
 .nav-links{display:flex;gap:28px;margin:0;padding:0;list-style:none}
 .nav-links a{font-size:14px;color:var(--ink-2);text-decoration:none;transition:color .2s var(--ease-out)}
-@media (max-width:720px){.nav-inner nav{display:none}.nav-inner .btn{margin-left:auto}}
+/* Phones: the links move to a second row that can scroll sideways, so nothing is hidden. */
+@media (max-width:720px){
+  :root{--nav-h:112px}
+  .nav-inner{flex-wrap:wrap;align-content:center;gap:0 16px}
+  .nav-inner .btn{margin-left:auto}
+  .nav-inner nav{order:3;flex:1 0 100%;margin:0;overflow-x:auto}
+  .nav-links{gap:24px}
+  .nav-links a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+}
 ```
+
+More than about five links? Use a Menu button with `aria-expanded` that opens the same list, closes on Escape and returns focus to the button.
 
 ```js
 const nav = document.getElementById('nav');

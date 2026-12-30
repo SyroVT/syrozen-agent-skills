@@ -1,0 +1,29 @@
+# Changelog
+
+## 1.2.0 - 2026-12-30
+
+**New**
+- `saas-launch-check`, `abuse-cost-guard`, `support-access-check`, `agent-access-check`, `debit-orders`
+- `spark`, the tech support agent, with the same depth for Windows, Mac and Linux
+
+**Changed**
+- `full-site-check`, `route-access-audit` and `payment-webhook-safety` ask for what they need before they start
+- `living-plans`, `live-logo` and `zen-interface` now ask first too
+- Reports that list open security holes stay out of public repos
+
+**Fixed**
+- `payment-webhook-safety`: if a handler crashed halfway, the advice could lose a payment, because the retry looked like a duplicate. The event and the account change are now saved together
+- `payment-webhook-safety`: added Flutterwave's newer signature
+- `zen-interface`: the example header hid its links on phones. They now stay visible
+- `live-logo`: the analyser explains what is missing instead of crashing, and measures logos that have no `viewBox`
+
+**Tests**
+- Run on Windows, Mac and Linux for every change. They also check that each skill asks first and holds no personal details or keys
+
+## 1.1.0 - 2026-12-30
+
+- New: `story-voice`, `tech-guide`, `future-setup`
+
+## 1.0.0 - 2026-10-16
+
+- First six skills

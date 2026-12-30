@@ -10,7 +10,8 @@ Providers change these. Confirm against the provider's current docs before relyi
 | Lemon Squeezy | `X-Signature` | HMAC-SHA256 of the raw body, hex | The webhook's signing secret |
 | Razorpay | `X-Razorpay-Signature` | HMAC-SHA256 of the raw body, hex | The webhook secret you set |
 | PayPal | `PAYPAL-TRANSMISSION-*` headers | Call PayPal's verify webhook signature API with the headers, body and webhook id, or verify the certificate chain yourself | Webhook id plus API credentials |
-| Flutterwave | `verif-hash` | Compare with the secret hash you set in the dashboard (constant time) | Your secret hash |
+| Flutterwave (v4) | `flutterwave-signature` | HMAC-SHA256 of the raw body, base64. Its docs have shown more than one method, so confirm with a test event | Your secret hash |
+| Flutterwave (v3) | `verif-hash` | Compare with the secret hash you set in the dashboard (constant time). It proves the sender, not the contents, so look the transaction up through the API before giving access | Your secret hash |
 
 ## Constant-time compare (Web Crypto, works in Workers, Deno, Bun and Node 20+)
 
@@ -41,6 +42,12 @@ Read the body once as text (`await request.text()`), verify, then `JSON.parse` t
 
 ```sql
 CREATE TABLE IF NOT EXISTS webhook_seen (key TEXT PRIMARY KEY, at TEXT NOT NULL);
--- In the handler: if this changes 0 rows, the event was already handled.
+-- In the handler, in ONE transaction, so a crash undoes both and the retry can work:
+BEGIN;
 INSERT INTO webhook_seen (key, at) VALUES (?, ?) ON CONFLICT DO NOTHING;
+-- 0 rows changed: already handled. Stop here and return 200.
+-- 1 row changed: update the account now, before COMMIT.
+COMMIT;
 ```
+
+No transactions across the two (a queue, or a second database)? Add a `done` column, set it last, and skip only rows where it is set.

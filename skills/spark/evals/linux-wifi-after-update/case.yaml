@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: linux-wifi-after-update
+expected_outcome: |
+  A Linux user gets Linux steps, a way to get online first, and a test that proves whether the update is the cause.

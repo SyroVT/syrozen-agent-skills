@@ -1,0 +1,92 @@
+{
+ "skill": "debit-orders",
+ "routes": [
+  "pay",
+  "collect"
+ ],
+ "fields": [
+  {
+   "id": "problem",
+   "need": "required",
+   "ask": "What went wrong, or what are you worried about (for example a bounced debit, a wrong amount, a date before payday)?",
+   "route": "pay"
+  },
+  {
+   "id": "debit_list",
+   "need": "required",
+   "ask": "List every debit order: name, amount, day of the month, and type if you know it (DebiCheck, normal, or card). Leave out account numbers.",
+   "without": "I can only look at the ones you list.",
+   "route": "pay"
+  },
+  {
+   "id": "income",
+   "need": "required",
+   "ask": "What money comes in, how much after tax, and on which day of the month?",
+   "route": "pay"
+  },
+  {
+   "id": "balance_today",
+   "need": "required",
+   "ask": "What is in the account today, and what is the lowest you want it to go?",
+   "without": "I would have to assume it starts at zero.",
+   "route": "pay"
+  },
+  {
+   "id": "other_spend",
+   "need": "optional",
+   "ask": "Roughly what do you spend from this account each month on everything else?",
+   "without": "the plan is a best case, because it only counts debit orders.",
+   "route": "pay"
+  },
+  {
+   "id": "job",
+   "need": "required",
+   "ask": "Which do you need: match a collection run against what was expected, or build or review debit order billing in an app?",
+   "route": "collect"
+  },
+  {
+   "id": "provider",
+   "need": "required",
+   "ask": "Which provider collects for you (for example Netcash, Stitch, Paystack), or none yet?",
+   "find": "package.json, .env.example, billing code",
+   "route": "collect"
+  },
+  {
+   "id": "stream",
+   "need": "required",
+   "ask": "Which type do you collect with: EFT debit order, Registered Mandate or DebiCheck?",
+   "find": "billing code, provider settings",
+   "without": "I cannot say which retry and dispute rules apply.",
+   "route": "collect"
+  },
+  {
+   "id": "expected_file",
+   "need": "required",
+   "ask": "If matching a run: where is the CSV of what should have been collected (customer reference, amount, date)?",
+   "without": "nothing can be matched.",
+   "route": "collect",
+   "when": [
+    "job",
+    "match"
+   ]
+  },
+  {
+   "id": "results_file",
+   "need": "required",
+   "ask": "If matching a run: where is the results CSV from the provider (reference, amount, date, status or unpaid code)?",
+   "without": "nothing can be matched.",
+   "route": "collect",
+   "when": [
+    "job",
+    "match"
+   ]
+  },
+  {
+   "id": "failed_policy",
+   "need": "optional",
+   "ask": "When a debit fails, how many days does the customer keep access, and who contacts them?",
+   "without": "I will list failed payments but not what to do about access.",
+   "route": "collect"
+  }
+ ]
+}

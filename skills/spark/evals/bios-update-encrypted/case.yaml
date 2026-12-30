@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bios-update-encrypted
+expected_outcome: |
+  Covers the recovery key, exact model and revision, and evidence that BIOS is the cause before flashing.

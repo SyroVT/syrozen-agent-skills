@@ -9,17 +9,30 @@ There is no single right logo animation. The right one comes out of the logo its
 
 This skill reads the logo first, recommends, and only then builds.
 
-## Step 1: Read the logo
+## Step 0: Ask first
 
-Get the logo as an SVG. If there is only a PNG, ask for the vector file, or trace it and say so.
+Look in the project and the brand's site, then ask for whatever is missing in one message:
+
+| Ask | Without it |
+| --- | --- |
+| The logo as an SVG, and are you allowed to change it? | A PNG has to be traced, which is less exact |
+| Where will it live (site header, splash screen, app, video), and what is it built with? | You plan for a website header in plain HTML and CSS |
+| Three words for how the brand should feel, and anything it must never do | You read the personality from the logo and site, and say so |
+| Which moment matters most: first load, hover, loading, success? | You suggest one |
+
+Wait for the logo itself. For the rest, say what you are assuming and carry on.
+
+## Step 1: Read the logo
 
 Run the analyser to measure it:
 
 ```sh
-node scripts/analyze-logo.mjs logo.svg
+node <this skill's folder>/scripts/analyze-logo.mjs logo.svg
 ```
 
-It reports the overall shape (wide, tall or compact), every part with its size and position, the colours, whether it is drawn with strokes or fills, how symmetrical it is (left-right, top-bottom and turned upside down, as a percentage of overlap) and starting hints. Then look at the logo yourself and write down:
+It needs Playwright and a browser. If they aren't installed and the owner would rather not add them, skip it: open the SVG as text, read the shapes and sizes yourself, and say the symmetry was judged by eye.
+
+The analyser reports the overall shape (wide, tall or compact), every part with its size and position, the colours, whether it is drawn with strokes or fills, how symmetrical it is (left-right, top-bottom and turned upside down, as a percentage of overlap) and starting hints. Then look at the logo yourself and write down:
 
 1. **Logo type.** Wordmark (just the name), lettermark or monogram (initials), symbol (a picture or abstract shape alone), combination mark (symbol plus name), emblem (name inside a badge or seal), mascot (a character).
 2. **The core.** The one feature that makes it recognisable: a distinctive stroke, a cut, a dot, an arrow, a negative space, the initial. Ask: if you could show only one part for half a second, which part would still say the brand? That part moves first or moves most.

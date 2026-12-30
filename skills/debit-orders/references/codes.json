@@ -1,0 +1,13 @@
+{
+ "source": "Netcash unpaid codes, https://api.netcash.co.za/integration/Other/unpaid_codes, read 2026-12-30. Other providers can differ.",
+ "02": ["insufficient funds", "retry"], "03": ["account does not allow debits", "details"], "04": ["customer stopped payment", "talk"],
+ "06": ["account frozen", "details"], "08": ["account under sequestration", "details"], "10": ["account in liquidation", "details"],
+ "12": ["account closed", "details"], "14": ["account moved within the bank", "details"], "22": ["funds not cleared yet", "retry"],
+ "26": ["no such account", "details"], "30": ["customer says no authority", "talk"], "32": ["outside what the customer agreed", "talk"],
+ "34": ["customer cancelled the authority", "talk"], "36": ["stopped before by the customer", "talk"], "50": ["account number invalid", "details"],
+ "51": ["bank recalled it", "talk"], "56": ["customer's FICA is not up to date", "talk"], "57": ["duplicate reversal", "provider"],
+ "60": ["blocked after repeated unpaids", "blocked"], "145": ["account failed validation", "details"],
+ "81": ["card token error", "card"], "82": ["card declined, bank must be called", "card"], "83": ["card timeout, not a decline", "retry"],
+ "84": ["card reported stolen", "card"], "85": ["card account closed", "card"], "86": ["card payment disputed", "talk"],
+ "87": ["card number invalid", "card"], "88": ["card expired", "card"], "89": ["declined by card company", "card"], "90": ["card not in customer's possession", "card"]
+}

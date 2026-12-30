@@ -9,9 +9,11 @@ Most generic interfaces fail the same way: every section a centred card, a purpl
 
 This skill is a way of working, not a theme. It produces a quiet, exact look by default, and the same steps work for warmer or bolder brands.
 
-## Step 1: Write the direction before touching CSS
+## Step 1: Ask, then write the direction before touching CSS
 
-Write five lines and get them agreed:
+Look at the project, the brand's files and the current site first. Then ask, in one message, for what you couldn't find: who it is for and what they must do on the page, how it should feel, sites they admire, what it must never look like, the logo, colours and fonts they must keep, the real text and pictures, and what it is built with. Use only real names, numbers and quotes. If something is missing, leave a clearly marked gap rather than inventing it.
+
+Turn the answers into five lines and get them agreed:
 
 1. **Who it's for**, and what they must do on the page.
 2. **Three words** for how it should feel (for example: calm, exact, confident).
@@ -25,7 +27,7 @@ If the owner can't answer, offer two or three short written directions (a paragr
 
 Put every value in custom properties on `:root` and use nothing else. A starter is in [references/tokens.css](references/tokens.css).
 
-- **Colour:** one ink (near-black, slightly tinted), one paper (white or near-white), one mist (a faint tint for alternate sections), a muted text colour, a hairline (ink at about 10% opacity), and **one accent** used sparingly. A second accent is allowed only for one job (for example, focus and hover). Check every text pair reaches 4.5:1 (3:1 for large text and for borders that identify fields).
+- **Colour:** one ink (near-black, slightly tinted), one paper (white or near-white), one mist (a faint tint for alternate sections), a muted text colour, a hairline (ink at about 10% opacity), and **one accent** used sparingly. A second accent is allowed only for one job (for example, focus and hover). If the owner wants a dark version, give every colour a dark value in the same file and check both. Check every text pair reaches 4.5:1 (3:1 for large text and for borders that identify fields).
 - **Type:** one variable sans for everything, plus one monospace for small labels, numbers and code. Headings: weight 500, letter-spacing between -0.02em and -0.045em (tighter as they grow), line-height 0.98 to 1.1, `text-wrap: balance`. Body: 16 to 18 px, line-height 1.5 to 1.6, `text-wrap: pretty`, lines no longer than about 34em. Size headings with `clamp()` so they scale with the screen.
 - **Space:** a content width (about 1100 to 1200 px), a gutter of `clamp(16px, 4vw, 40px)`, and section padding of `clamp(64px, 12vw, 150px)`. Big gaps between sections, tight gaps inside a group.
 - **Shape:** pill buttons or one small radius, used consistently. No mix of 4, 8, 12 and 24 px corners.

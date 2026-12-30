@@ -19,6 +19,19 @@ Small teams and solo founders lose ideas in chat, forget why something was defer
 
 Add more files only for big topics (pricing, a feature's design). Templates are in [references/templates.md](references/templates.md).
 
+## Ask first
+
+Look in the code, README, issues and notes, then ask for the rest in one message. Say what happens without each answer.
+
+| Ask | Without it |
+| --- | --- |
+| Who reads this: only you, a team, or the public? | You write for the owner alone |
+| What is the goal for the next month or so? | The roadmap order is a guess, and says so |
+| Which paid or free services do you use that the code doesn't show, and in which currency do you pay? | The costs file has gaps |
+| Roughly how many users now, and how many do you hope for? | Costs are worked out for 100, 1,000 and 5,000 |
+
+**Is the repo public?** Then `plans/` is too. Keep security holes, prices you negotiated, customer names and business plans out of it, or keep the folder in a private repo.
+
 ## Setting it up
 
 1. Read the code, README, issues and any notes to find what the product can't do yet, what is planned, and every outside service it uses.
@@ -29,7 +42,7 @@ Add more files only for big topics (pricing, a feature's design). Templates are 
 
 ## The rule
 
-> **Whenever a change fixes a limitation, ships a roadmap item, or changes a price or free-tier limit, update `plans/` in the same commit.** Every idea, deferred item or "later" mentioned in conversation goes into `plans/` too.
+> **Whenever a change fixes a limitation, ships a roadmap item, or changes a price or free-tier limit, update `plans/` in the same commit.** (No Git? In the same sitting.) Every idea, deferred item or "later" mentioned in conversation goes into `plans/` too.
 
 In practice:
 
