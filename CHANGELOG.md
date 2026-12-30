@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.1 - 2026-12-30
+
+**Changed:** `dawn`
+- Shows where each goal stands, and the tasks you set yourself
+- Leaves out work meetings while you are on leave or on a public holiday
+- Looks at conversations you wrote in first, so adverts don't hide a person who is waiting
+
 ## 1.3.0 - 2026-12-30
 
 **New**
