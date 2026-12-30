@@ -4,13 +4,13 @@
     "name": "Tayen"
   },
   "metadata": {
-    "description": "Practical agent skills from building real SaaS products: full site checks, access control audits, payment webhooks, living plans, live logos and calm, precise interfaces. Created by syrozen.com.",
-    "version": "1.0.0"
+    "description": "Practical agent skills: full site checks, access control audits, payment webhooks, living plans, live logos, calm interfaces, true storytelling, tech how-to and upgrade planning. Created by syrozen.com.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "syrozen",
-      "description": "Six skills: full-site-check, route-access-audit, payment-webhook-safety, living-plans, live-logo, zen-interface.",
+      "description": "Nine skills: full-site-check, route-access-audit, payment-webhook-safety, living-plans, live-logo, zen-interface, story-voice, tech-guide, future-setup.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -19,7 +19,10 @@
         "./skills/payment-webhook-safety",
         "./skills/living-plans",
         "./skills/live-logo",
-        "./skills/zen-interface"
+        "./skills/zen-interface",
+        "./skills/story-voice",
+        "./skills/tech-guide",
+        "./skills/future-setup"
       ],
       "author": {
         "name": "Tayen"
