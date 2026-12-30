@@ -4,31 +4,33 @@
     "name": "Tayen"
   },
   "metadata": {
-    "description": "Agent skills that ask for what they need before they start: launch, access, cost and agent safety checks for SaaS apps, South African debit orders, tech support for Windows, Mac and Linux, how-to help, upgrade planning, true storytelling, living plans, live logos and calm interfaces. Created by syrozen.com.",
-    "version": "1.2.0"
+    "description": "Seventeen agent skills with short names and clear jobs: launch, access, payment, cost and agent safety checks for SaaS apps, South African debit orders, tech support for Windows, Mac and Linux, how-to help, upgrade planning, a morning plan, an AI news lookout, true storytelling, living plans, live logos and calm interfaces. Created by syrozen.com.",
+    "version": "1.3.0"
   },
   "plugins": [
     {
       "name": "syrozen",
-      "description": "Fifteen skills: saas-launch-check, full-site-check, route-access-audit, payment-webhook-safety, abuse-cost-guard, support-access-check, agent-access-check, debit-orders, spark, tech-guide, future-setup, story-voice, living-plans, live-logo, zen-interface.",
+      "description": "Seventeen skills: liftoff (launch check), sweep (full site check), bouncer (who can do what), tally (payments and webhooks), fuse (abuse and cost limits), grant (support access), muzzle (AI agent access), debbie (debit orders), spark (tech support), howie (how-to help), nextup (upgrade planning), dawn (morning plan), scout (industry and agent news), campfire (true stories), evergreen (living plans), wink (logo animation), hush (calm interfaces).",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/saas-launch-check",
-        "./skills/full-site-check",
-        "./skills/route-access-audit",
-        "./skills/payment-webhook-safety",
-        "./skills/abuse-cost-guard",
-        "./skills/support-access-check",
-        "./skills/agent-access-check",
-        "./skills/debit-orders",
+        "./skills/liftoff",
+        "./skills/sweep",
+        "./skills/bouncer",
+        "./skills/tally",
+        "./skills/fuse",
+        "./skills/grant",
+        "./skills/muzzle",
+        "./skills/debbie",
         "./skills/spark",
-        "./skills/tech-guide",
-        "./skills/future-setup",
-        "./skills/story-voice",
-        "./skills/living-plans",
-        "./skills/live-logo",
-        "./skills/zen-interface"
+        "./skills/howie",
+        "./skills/nextup",
+        "./skills/dawn",
+        "./skills/scout",
+        "./skills/campfire",
+        "./skills/evergreen",
+        "./skills/wink",
+        "./skills/hush"
       ],
       "author": {
         "name": "Tayen"

@@ -1,9 +1,9 @@
 ---
 name: scout
-description: Use when someone wants to know what is new or what they are missing, such as AI and cloud news, new models, repos worth a look, market gaps, which agent or skill to build next, or whether their own agents and scheduled tasks are healthy. Runs alone or inside start-my-day.
+description: Lookout for what changed in the industry and in the person's own agents. Use when someone wants to know what is new or what they are missing, such as AI and cloud news, new models, repos worth a look, market gaps, which agent or skill to build next, or whether their own agents and scheduled tasks are healthy. Runs alone or inside dawn. Also when asked for Scout by name.
 ---
 
-# Scout
+# Scout, the lookout
 
 Looks outward at the industry and inward at the person's own work, then says what to do about it. News digests fail because they list everything. Each item here has to answer one question: **so what, for this person?**
 
@@ -25,7 +25,7 @@ Nobody there to ask? Run with what you have and list the gaps under "Not checked
 
 | | Quick | Deep |
 |---|---|---|
-| **When** | Daily, or inside `start-my-day` | Weekly, or when asked for repos, gaps or what to build |
+| **When** | Daily, or inside `dawn` | Weekly, or when asked for repos, gaps or what to build |
 | **Window** | Since the last report, or 2 days | 30 days |
 | **Look-ups** | 8 at most | 25 at most |
 | **Covers** | Releases, changes to their tools, broken agents | Everything below |

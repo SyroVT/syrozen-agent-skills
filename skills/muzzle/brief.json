@@ -1,0 +1,40 @@
+{
+ "skill": "muzzle",
+ "fields": [
+  {
+   "id": "agents_used",
+   "need": "required",
+   "ask": "Which AI agents work on this project, and where do they run (your computer, cloud, CI)?",
+   "find": ".claude, .cursor, .codex, .gemini, .mcp.json, CI workflow files"
+  },
+  {
+   "id": "live_data",
+   "need": "required",
+   "ask": "Where is the live database hosted?",
+   "find": ".env.example, hosting config, README"
+  },
+  {
+   "id": "backups",
+   "need": "required",
+   "ask": "Where are the backups kept, and can the login or key the agent uses also delete them?",
+   "without": "I cannot answer the main question: could one bad command destroy the data and its backups?"
+  },
+  {
+   "id": "scan_home",
+   "need": "required",
+   "ask": "May I also read the agent settings in your home folder? I report names and settings, never key values.",
+   "without": "access you gave your agents for every project is not checked."
+  },
+  {
+   "id": "last_restore",
+   "need": "optional",
+   "ask": "When was a backup last restored to prove that it works?",
+   "without": "backups count as unproven."
+  },
+  {
+   "id": "may_fix",
+   "need": "required",
+   "ask": "Should I fix what is safe in the code, or only report?"
+  }
+ ]
+}

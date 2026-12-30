@@ -1,0 +1,43 @@
+{
+ "skill": "tally",
+ "fields": [
+  {
+   "id": "stack",
+   "need": "required",
+   "ask": "What is the app built with, and where is it hosted?",
+   "find": "package.json, requirements.txt, hosting config files"
+  },
+  {
+   "id": "payment_provider",
+   "need": "required",
+   "ask": "Which payment provider do you use, and are its test keys set up? Do not paste any key.",
+   "find": "package.json, .env.example, webhook code"
+  },
+  {
+   "id": "failed_payment",
+   "need": "required",
+   "ask": "When a renewal fails, how many days does the customer keep access?",
+   "find": "billing code, terms",
+   "without": "I will list the gap instead of building the rule."
+  },
+  {
+   "id": "refund_rule",
+   "need": "optional",
+   "ask": "Does a refund or a dispute end access straight away?",
+   "find": "refund policy, terms",
+   "without": "refund and dispute handling is checked for recording only."
+  },
+  {
+   "id": "test_env",
+   "need": "required",
+   "ask": "Where can I run the app with fake data (local, preview or staging)?",
+   "find": "README, package.json scripts, docker-compose files",
+   "without": "findings come from reading the code only, not from proving them."
+  },
+  {
+   "id": "may_fix",
+   "need": "required",
+   "ask": "Should I fix what is safe in the code, or only report?"
+  }
+ ]
+}

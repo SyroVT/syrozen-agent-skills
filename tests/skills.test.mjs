@@ -34,7 +34,7 @@ test('works for anyone: no personal details, home folders or keys in any file', 
 });
 
 test('every skill asks the user for what it needs before it starts', () => {
-  for (const s of all) assert.match(readFileSync(join(skills, s, 'SKILL.md'), 'utf8'), /^##+ .*(get the facts first|get what you need|ask first|ask, then|know the setup|the profile)/im, `${s} has no step that asks first`);
+  for (const s of all) assert.match(readFileSync(join(skills, s, 'SKILL.md'), 'utf8'), /^##+ .*(get the facts first|get what you need|ask first|ask, then|know the setup|the profile|load the day profile|who you are scouting for)/im, `${s} has no step that asks first`);
 });
 
 test('README, plugin list and folders name the same skills', () => {
@@ -58,18 +58,33 @@ test('every skill is well formed and points only at files that exist', () => {
     const d = md.match(/^description: (.*)$/m)[1];
     assert.ok(d.length <= 1024 && !/[<>]/.test(d), `${s} description`);
     for (const [, f] of md.matchAll(/`((?:references|scripts|playbooks)\/[\w./-]+\.\w+)`/g)) assert.ok(existsSync(join(skills, s, f)), `${s} -> ${f}`);
-    for (const [, other] of md.matchAll(/`([a-z]+(?:-[a-z]+){1,3})`/g)) if (/-(check|audit|guard|safety)$|^debit-orders$/.test(other)) assert.ok(all.includes(other), `${s} names ${other}`);
   }
 });
 
+test('each short name is explained: in the title, first in the description, and in the README', () => {
+  const readme = readFileSync(join(root, 'README.md'), 'utf8');
+  for (const s of all) {
+    const md = readFileSync(join(skills, s, 'SKILL.md'), 'utf8');
+    const title = md.match(/^# (\w+), the .+$/m)?.[1];
+    assert.equal(title?.toLowerCase(), s, `${s}: the title must be "Name, the what it does"`);
+    assert.doesNotMatch(md.match(/^description: (.*)$/m)[1], /^Use when/, `${s}: say what it is before when to use it`);
+    assert.ok(readme.includes(`[${title}](skills/${s}/SKILL.md)`), `README does not call it ${title}`);
+  }
+});
+
+test('no file still uses a name from before 1.3.0', () => {
+  const old = /(?<![\w-])(saas-launch-check|full-site-check|route-access-audit|payment-webhook-safety|abuse-cost-guard|support-access-check|agent-access-check|debit-orders|tech-guide|future-setup|story-voice|living-plans|live-logo|zen-interface|start-my-day)(?![\w-])/;
+  for (const f of files(root)) if (!/CHANGELOG\.md$|skills\.test\.mjs$/.test(f)) assert.doesNotMatch(readFileSync(f, 'utf8'), old, f);
+});
+
 test('the new skills stay small', () => {
-  for (const s of ['debit-orders', 'abuse-cost-guard', 'agent-access-check', 'support-access-check', 'saas-launch-check'])
+  for (const s of ['debbie', 'fuse', 'muzzle', 'grant', 'liftoff'])
     assert.ok(readFileSync(join(skills, s, 'SKILL.md'), 'utf8').length / 4 < 1000, `${s} is over about 1000 tokens`);
 });
 
 test('gate: every skill refuses to start with nothing', () => {
   for (const s of withBrief) {
-    const args = s === 'debit-orders' ? ['--route', 'pay'] : [];
+    const args = s === 'debbie' ? ['--route', 'pay'] : [];
     const r = brief(temp(), s, ...args);
     assert.equal(r.code, 2, s); assert.match(r.out, /^NOT READY/); assert.match(r.out, /Do not start/);
   }
@@ -77,65 +92,65 @@ test('gate: every skill refuses to start with nothing', () => {
 
 test('gate: half the answers is still not ready, and it says what is left', () => {
   const d = temp();
-  const r = brief(d, 'route-access-audit', '--set', 'stack=Next.js on Vercel', '--from', 'user', '--set', 'may_fix=report only', '--from', 'user');
+  const r = brief(d, 'bouncer', '--set', 'stack=Next.js on Vercel', '--from', 'user', '--set', 'may_fix=report only', '--from', 'user');
   assert.equal(r.code, 2); assert.match(r.out, /3 needed answers missing/); assert.match(r.out, /\[access_rules\]/); assert.doesNotMatch(r.out, /\[stack\]/);
 });
 
 test('gate: no guesses, no made-up files, no secrets', () => {
   const d = temp();
-  assert.match(brief(d, 'route-access-audit', '--set', 'stack=probably Rails').out, /A guess is not an answer/);
-  assert.match(brief(d, 'route-access-audit', '--set', 'stack=Rails', '--from', 'Gemfile').out, /does not exist/);
+  assert.match(brief(d, 'bouncer', '--set', 'stack=probably Rails').out, /A guess is not an answer/);
+  assert.match(brief(d, 'bouncer', '--set', 'stack=Rails', '--from', 'Gemfile').out, /does not exist/);
   for (const bad of ['sk_test_abcdef123456', 'password: hunter2', 'my card is 4111 1111 1111 1111', 'postgres://u:pw@db.example.com/x', '8001015009087', 'xoxb-123456789012-abc', `AIza${'a1'.repeat(18)}`, `github_pat_${'a1'.repeat(12)}`])
-    assert.match(brief(d, 'route-access-audit', '--set', `access_rules=${bad}`, '--from', 'user').out, /REFUSED/, bad);
+    assert.match(brief(d, 'bouncer', '--set', `access_rules=${bad}`, '--from', 'user').out, /REFUSED/, bad);
   assert.ok(!existsSync(join(d, '.syrozen')), 'nothing was saved');
   for (const fine of ['Rent R12 500 on the 1st, phone R899 on the 20th', 'launch on 2027-02-01', '2020/123456/07'])
-    assert.doesNotMatch(brief(d, 'route-access-audit', '--set', `access_rules=${fine}`, '--from', 'user').out, /REFUSED/, fine);
+    assert.doesNotMatch(brief(d, 'bouncer', '--set', `access_rules=${fine}`, '--from', 'user').out, /REFUSED/, fine);
 });
 
 test('files saved by Windows tools still read: hidden first character, and Windows line ends', () => {
   const d = temp();
-  brief(d, 'route-access-audit', '--set', 'stack=Rails', '--from', 'user');
+  brief(d, 'bouncer', '--set', 'stack=Rails', '--from', 'user');
   const store = join(d, '.syrozen/brief.json');
   writeFileSync(store, '\uFEFF' + readFileSync(store, 'utf8').replaceAll('\n', '\r\n'));
-  assert.doesNotMatch(brief(d, 'route-access-audit').out, /Cannot read|\[stack\]/);
+  assert.doesNotMatch(brief(d, 'bouncer').out, /Cannot read|\[stack\]/);
   writeFileSync(join(d, 'p.json'), '\uFEFF' + JSON.stringify({ start: '2026-12-30', balance: 900, income: [{ amount: 1000, day: 25 }], orders: [{ name: 'A', amount: 100, day: 26 }] }));
-  assert.match(run(d, 'debit-orders/scripts/plan.mjs', ['p.json']).out, /ALL CLEAR/);
+  assert.match(run(d, 'debbie/scripts/plan.mjs', ['p.json']).out, /ALL CLEAR/);
   writeFileSync(join(d, 'a.csv'), '\uFEFFref;amount;date\r\nA;1,50;2026-01-01\r\n');
-  assert.match(run(d, 'debit-orders/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'a.csv']).out, /EXPECTED 1 \(R1\.50\)/);
+  assert.match(run(d, 'debbie/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'a.csv']).out, /EXPECTED 1 \(R1\.50\)/);
 });
 
 test('logo analyser: says plainly what is wrong instead of crashing', () => {
   const d = temp(); writeFileSync(join(d, 'x.png'), 'not an svg');
-  assert.match(run(d, 'live-logo/scripts/analyze-logo.mjs').out, /^Usage/); assert.match(run(d, 'live-logo/scripts/analyze-logo.mjs', ['x.png']).out, /not an SVG/);
+  assert.match(run(d, 'wink/scripts/analyze-logo.mjs').out, /^Usage/); assert.match(run(d, 'wink/scripts/analyze-logo.mjs', ['x.png']).out, /not an SVG/);
 });
 
 test('gate: skipping is allowed, but the heads-up says what is lost', () => {
   const d = temp();
   const set = ['stack=x', 'spend_ceiling=R500', 'normal_use=20 chats', 'may_fix=yes'].flatMap((a) => ['--set', a, '--from', 'user']);
-  brief(d, 'abuse-cost-guard', ...set);
-  const r = brief(d, 'abuse-cost-guard', '--skip', 'test_env');
+  brief(d, 'fuse', ...set);
+  const r = brief(d, 'fuse', '--skip', 'test_env');
   assert.equal(r.code, 0); assert.match(r.out, /^READY/); assert.match(r.out, /HEADS-UP/); assert.match(r.out, /no test_env: findings come from reading the code only/); assert.match(r.out, /no plan_limits/);
   assert.equal(readFileSync(join(d, '.syrozen/.gitignore'), 'utf8'), '*\n');
 });
 
 test('gate: launch check asks for everything once and shares the answers', () => {
   const d = temp();
-  const r = brief(d, 'saas-launch-check', '--with', 'abuse-cost-guard,route-access-audit,not-a-skill');
+  const r = brief(d, 'liftoff', '--with', 'fuse,bouncer,not-a-skill');
   assert.match(r.out, /NOT INSTALLED, so not checked: not-a-skill/);
   for (const id of ['stage', 'spend_ceiling', 'access_rules']) assert.equal(r.out.split(`[${id}]`).length, 2, `${id} asked once`);
   assert.equal(r.out.split('[may_fix]').length, 2);
-  brief(d, 'saas-launch-check', '--set', 'stack=Next.js', '--from', 'user');
-  assert.doesNotMatch(brief(d, 'abuse-cost-guard').out, /\[stack\]/);
+  brief(d, 'liftoff', '--set', 'stack=Next.js', '--from', 'user');
+  assert.doesNotMatch(brief(d, 'fuse').out, /\[stack\]/);
 });
 
 test('gate: debit orders needs a route, and building does not ask for files', () => {
   const d = temp();
-  assert.match(brief(d, 'debit-orders').out, /--route pay/);
-  assert.match(brief(d, 'debit-orders', '--route', 'collect').out, /\[results_file\]/);
-  assert.doesNotMatch(brief(d, 'debit-orders', '--route', 'collect', '--set', 'job=build billing', '--from', 'user').out, /\[results_file\]/);
+  assert.match(brief(d, 'debbie').out, /--route pay/);
+  assert.match(brief(d, 'debbie', '--route', 'collect').out, /\[results_file\]/);
+  assert.doesNotMatch(brief(d, 'debbie', '--route', 'collect', '--set', 'job=build billing', '--from', 'user').out, /\[results_file\]/);
 });
 
-const planned = (plan) => { const d = temp(); writeFileSync(join(d, 'p.json'), JSON.stringify(plan)); return run(d, 'debit-orders/scripts/plan.mjs', ['p.json']); };
+const planned = (plan) => { const d = temp(); writeFileSync(join(d, 'p.json'), JSON.stringify(plan)); return run(d, 'debbie/scripts/plan.mjs', ['p.json']); };
 test('plan: finds the bounce, the smallest fix and what is too late to fix', () => {
   const r = planned({ start: '2026-12-30', balance: 14000, lowest: 200, otherSpend: 4000, income: [{ name: 'Salary', amount: 18000, day: 25 }], orders: [{ name: 'Rent', amount: 9000, day: 1 }, { name: 'Phone', amount: 899, day: 20 }, { name: 'Car', amount: 3500, day: 24 }] });
   assert.match(r.out, /2027-01-24 Car R3 500.00: BOUNCES/); assert.match(r.out, /SMALLEST FIX: move Car to day 26/); assert.match(r.out, /STILL AT RISK .*Car on 2027-01-24/); assert.match(r.out, /MAY MOVE .*Rent 2027-01-01/);
@@ -147,7 +162,7 @@ test('plan: says when moving dates cannot help, and refuses missing numbers', ()
 });
 
 test('reconcile: every planted problem is found', () => {
-  const r = run(root, 'debit-orders/scripts/reconcile.mjs', ['--expected', 'tests/data/due.csv', '--results', 'tests/data/results.csv']).out;
+  const r = run(root, 'debbie/scripts/reconcile.mjs', ['--expected', 'tests/data/due.csv', '--results', 'tests/data/results.csv']).out;
   assert.match(r, /EXPECTED 10 \(R5 100\.50\) \| paid 4 .* unpaid 4 .* disputed 1 .* no result 1/);
   assert.match(r, /C003 .*12 account closed -> STOP/); assert.match(r, /C002 2026-12-01 .*unpaid twice in a row/);
   assert.match(r, /C007 2026-11-01/); // disputed 19 days later, still tied to its payment
@@ -157,19 +172,19 @@ test('reconcile: every planted problem is found', () => {
 test('reconcile: asks when a column is unclear instead of guessing', () => {
   const d = temp();
   writeFileSync(join(d, 'a.csv'), 'client,amount,value,when\nA,1,2,2026-01-01\n'); writeFileSync(join(d, 'b.csv'), 'ref,amount,date\nA,1,2026-01-01\n');
-  const r = run(d, 'debit-orders/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'b.csv']);
+  const r = run(d, 'debbie/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'b.csv']);
   assert.equal(r.code, 2); assert.match(r.out, /NEEDS COLUMNS/); assert.match(r.out, /could be amount or value/);
-  assert.match(run(d, 'debit-orders/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'b.csv', '--expected-cols', 'ref=client,amount=amount,date=when']).out, /EXPECTED 1/);
+  assert.match(run(d, 'debbie/scripts/reconcile.mjs', ['--expected', 'a.csv', '--results', 'b.csv', '--expected-cols', 'ref=client,amount=amount,date=when']).out, /EXPECTED 1/);
 });
 test('money and holidays', async () => {
-  const m = await import(join(skills, 'debit-orders/scripts/money.mjs'));
+  const m = await import(join(skills, 'debbie/scripts/money.mjs'));
   for (const [t, c] of [['R1 234,56', 123456], ['1,234.56', 123456], ['1.234,56', 123456], ['1,234', 123400], ['899', 89900], ['0.5', 50], ['-20.00', -2000], ['abc', null], ['', null]]) assert.equal(m.cents(t), c, t);
   for (const [d, h] of [['2026-04-03', true], ['2026-04-06', true], ['2026-08-10', true], ['2026-12-16', true], ['2026-12-17', false], ['2027-03-22', true], ['2027-03-26', true]]) assert.equal(m.holiday(m.day(d)), h, d);
   assert.equal(m.iso(m.parseDate('03/04/2026')), '2026-04-03'); assert.equal(m.parseDate('31/02/2026'), null);
 });
 
 test('cost finder: spots the open routes and clears the guarded one', () => {
-  const r = run(root, 'abuse-cost-guard/scripts/find-costs.mjs', ['tests/data/leaky-app']).out;
+  const r = run(root, 'fuse/scripts/find-costs.mjs', ['tests/data/leaky-app']).out;
   assert.match(r, /api\/chat\/route\.ts:1 \| AI \| sign-in no \| rate limit no \| cap no \| has a loop/); // its TODO comment must not count as a guard
   assert.match(r, /contact\/route\.ts.*email\+contact.*rate limit no/); assert.match(r, /export\/route\.ts.*export/);
   assert.match(r, /OTHER OUTSIDE SERVICES.*api\.somevoice\.audio/); // a service this script does not know is still raised
@@ -187,7 +202,7 @@ function leaky() {
   return d;
 }
 test('access scan: finds the dangers, leaves safe settings alone, never prints a value', () => {
-  const d = leaky(), r = run(d, 'agent-access-check/scripts/scan-access.mjs', ['.']).out;
+  const d = leaky(), r = run(d, 'muzzle/scripts/scan-access.mjs', ['.']).out;
   for (const re of [/bypassPermissions/, /allows Bash\(\*\)/, /allows Bash\(npx \*\).*start any other/, /MEDIUM .*Bash\(railway \*\)/, /HIGH .*"supabase" reaches a database/, /HIGH .*key typed into the file.*in git/, /danger-full-access/, /HIGH \.env: is saved in git/, /SUPABASE_SERVICE_ROLE_KEY \(admin\)/, /DATABASE_URL \(remote database\)/]) assert.match(r, re);
   for (const re of [/planted/, /"reports"/, /npm run build/, /LOCAL_DB/, /PUBLIC_NAME/]) assert.doesNotMatch(r, re);
   assert.match(r, /home folder NOT read/);
@@ -195,7 +210,7 @@ test('access scan: finds the dangers, leaves safe settings alone, never prints a
 test('access scan: reads the home folder only when asked', () => {
   const home = temp(), project = temp();
   mkdirSync(join(home, '.aws')); writeFileSync(join(home, '.aws/credentials'), 'planted'); cpSync(join(home, '.aws'), join(home, '.ssh'), { recursive: true });
-  assert.doesNotMatch(run(project, 'agent-access-check/scripts/scan-access.mjs', ['.'], { SCAN_HOME: home }).out, /AWS/);
-  const r = run(project, 'agent-access-check/scripts/scan-access.mjs', ['.', '--home'], { SCAN_HOME: home }).out;
+  assert.doesNotMatch(run(project, 'muzzle/scripts/scan-access.mjs', ['.'], { SCAN_HOME: home }).out, /AWS/);
+  const r = run(project, 'muzzle/scripts/scan-access.mjs', ['.', '--home'], { SCAN_HOME: home }).out;
   assert.match(r, /CHECK ~\/\.aws\/credentials: AWS login/); assert.doesNotMatch(r, /planted/);
 });

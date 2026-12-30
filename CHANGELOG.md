@@ -1,5 +1,32 @@
 # Changelog
 
+## 1.3.0 - 2026-12-30
+
+**New**
+- `dawn`, the morning planner, and `scout`, the lookout
+
+**Renamed:** every skill now has a short name. If you installed one before, use its new name
+
+| Was | Now |
+| --- | --- |
+| `saas-launch-check` | `liftoff` |
+| `full-site-check` | `sweep` |
+| `route-access-audit` | `bouncer` |
+| `payment-webhook-safety` | `tally` |
+| `abuse-cost-guard` | `fuse` |
+| `support-access-check` | `grant` |
+| `agent-access-check` | `muzzle` |
+| `debit-orders` | `debbie` |
+| `tech-guide` | `howie` |
+| `future-setup` | `nextup` |
+| `story-voice` | `campfire` |
+| `living-plans` | `evergreen` |
+| `live-logo` | `wink` |
+| `zen-interface` | `hush` |
+
+**Changed**
+- Each description now says what the skill is before it says when to use it
+
 ## 1.2.0 - 2026-12-30
 
 **New**

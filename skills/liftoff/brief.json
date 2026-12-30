@@ -1,0 +1,46 @@
+{
+ "skill": "liftoff",
+ "fields": [
+  {
+   "id": "url",
+   "need": "required",
+   "ask": "What is the web address of the site or app?",
+   "find": "README, package.json homepage, hosting config"
+  },
+  {
+   "id": "stack",
+   "need": "required",
+   "ask": "What is the app built with, and where is it hosted?",
+   "find": "package.json, requirements.txt, hosting config files"
+  },
+  {
+   "id": "stage",
+   "need": "required",
+   "ask": "Is it live with real customers, or when do you want to launch?"
+  },
+  {
+   "id": "app_shape",
+   "need": "required",
+   "ask": "Which of these are true: more than one user or company per app; takes payments; uses AI, email or SMS; support can open customer accounts; AI agents work on the code; collects by debit order?",
+   "find": "routes, package.json, .env.example",
+   "without": "I cannot tell which checks apply."
+  },
+  {
+   "id": "depth",
+   "need": "required",
+   "ask": "Quick (only what should stop a launch) or full (everything, uses more tokens)?"
+  },
+  {
+   "id": "test_env",
+   "need": "required",
+   "ask": "Where can I run the app with fake data (local, preview or staging)?",
+   "find": "README, package.json scripts, docker-compose files",
+   "without": "findings come from reading the code only, not from proving them."
+  },
+  {
+   "id": "may_fix",
+   "need": "required",
+   "ask": "Should I fix what is safe in the code, or only report?"
+  }
+ ]
+}
