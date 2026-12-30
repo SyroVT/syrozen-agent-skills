@@ -46,7 +46,7 @@ Created by [syrozen.com](https://syrozen.com). Author: Tayen. *Synergy at its ze
 | Name | What it does | Who it helps |
 | --- | --- | --- |
 | [Campfire](skills/campfire/SKILL.md) | Turns your own true story into something people want to finish, in your words, and lists every line it added so you can say no | About pages, bios, talks and founder stories |
-| [Evergreen](skills/evergreen/SKILL.md) | A `plans/` folder of limits, roadmap and costs that stays true because every change updates it | Solo founders and small teams |
+| [Liv](skills/liv/SKILL.md) | Living plans. A `plans/` folder of limits, roadmap and costs that stays true because every change updates it | Solo founders and small teams |
 | [Wink](skills/wink/SKILL.md) | Studies a logo, recommends the three animations that suit it, then builds the one you pick in SVG and CSS | Designers and developers |
 | [Hush](skills/hush/SKILL.md) | Interface design. Calm, precise screens: direction first, a small set of design values, and a "does it look generic?" check | Anyone whose site looks template-made |
 

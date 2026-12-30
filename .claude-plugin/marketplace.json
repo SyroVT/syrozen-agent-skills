@@ -5,12 +5,12 @@
   },
   "metadata": {
     "description": "Seventeen agent skills with short names and clear jobs: launch, access, payment, cost and agent safety checks for SaaS apps, South African debit orders, tech support for Windows, Mac and Linux, how-to help, upgrade planning, a morning plan, an AI news lookout, true storytelling, living plans, live logos and calm interfaces. Created by syrozen.com.",
-    "version": "1.3.1"
+    "version": "1.4.0"
   },
   "plugins": [
     {
       "name": "syrozen",
-      "description": "Seventeen skills: liftoff (launch check), sweep (full site check), bouncer (who can do what), tally (payments and webhooks), fuse (abuse and cost limits), grant (support access), muzzle (AI agent access), debbie (debit orders), spark (tech support), howie (how-to help), nextup (upgrade planning), dawn (morning plan), scout (industry and agent news), campfire (true stories), evergreen (living plans), wink (logo animation), hush (calm interfaces).",
+      "description": "Seventeen skills: liftoff (launch check), sweep (full site check), bouncer (who can do what), tally (payments and webhooks), fuse (abuse and cost limits), grant (support access), muzzle (AI agent access), debbie (debit orders), spark (tech support), howie (how-to help), nextup (upgrade planning), dawn (morning plan), scout (industry and agent news), campfire (true stories), liv (living plans), wink (logo animation), hush (calm interfaces).",
       "source": "./",
       "strict": false,
       "skills": [
@@ -28,7 +28,7 @@
         "./skills/dawn",
         "./skills/scout",
         "./skills/campfire",
-        "./skills/evergreen",
+        "./skills/liv",
         "./skills/wink",
         "./skills/hush"
       ],

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 - 2026-12-30
+
+**Renamed:** `evergreen` (first called `living-plans`) is now `liv`. It works the same. If you installed it before, use the new name
+
 ## 1.3.1 - 2026-12-30
 
 **Changed:** `dawn`

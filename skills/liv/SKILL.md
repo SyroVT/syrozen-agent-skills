@@ -1,9 +1,9 @@
 ---
-name: evergreen
-description: Living plans. Set up and maintain a plans/ folder (known limitations, roadmap, costs and free-tier limits, and a next-session resume point) that stays true because every change updates it in the same commit, and every idea from chat lands in it. Use when starting a project, when asked "what's left", "what should I work on today", "what will this cost at scale", or "remember this for later", and at the start and end of every working session. Also when asked for Evergreen by name.
+name: liv
+description: Living plans. Set up and maintain a plans/ folder (known limitations, roadmap, costs and free-tier limits, and a next-session resume point) that stays true because every change updates it in the same commit, and every idea from chat lands in it. Use when starting a project, when asked "what's left", "what should I work on today", "what will this cost at scale", or "remember this for later", and at the start and end of every working session. Also when asked for Liv by name.
 ---
 
-# Evergreen, the living plans keeper
+# Liv, the living plans keeper
 
 Small teams and solo founders lose ideas in chat, forget why something was deferred, and get surprised by a bill. A `plans/` folder fixes that if, and only if, it stays true. This skill sets one up and keeps it current, so the owner can open one place each morning and pick the day's focus.
 
