@@ -12,7 +12,7 @@ VIRT=$(systemd-detect-virt 2>/dev/null)
 if systemd-detect-virt -cq 2>/dev/null || [ -f /.dockerenv ] || grep -qaE 'docker|kubepods|containerd' /proc/1/cgroup 2>/dev/null; then VIRT="container"; fi
 grep -qiE 'wsl|-microsoft' /proc/version 2>/dev/null && VIRT="wsl"
 BAT=$(ls -d /sys/class/power_supply/BAT* 2>/dev/null | head -1)
-MODEL=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null); [ -z "$MODEL" ] && MODEL="$(dmi sys_vendor) $(dmi product_name)"
+MODEL=$(get /proc/device-tree/model | tr -d '\0'); [ -z "$MODEL" ] && MODEL="$(dmi sys_vendor) $(dmi product_name)"
 prof() {
   echo "# Spark profile"; echo "Updated: $(date +%Y-%m-%d)"; echo; echo "## Device"
   echo "- Type: Linux $([ -n "$BAT" ] && echo laptop || echo 'desktop or server'), $MODEL"
@@ -49,10 +49,12 @@ if has systemctl; then N=$(systemctl --failed --no-legend --plain 2>/dev/null | 
 has getenforce && echo "- SELinux: $(getenforce 2>/dev/null)"
 K=""; has journalctl && K=$(journalctl _TRANSPORT=kernel --since '14 days ago' --no-pager -q 2>/dev/null)
 if [ -z "$K" ]; then echo "- System log: could not be read, so crashes and drive errors were not checked"; else
-  look() { n=$(printf '%s' "$K" | grep -ciE "$2"); [ "$n" -gt 0 ] && flag "$1" "$3: $n log lines in 14 days"; }
+  # Everyday start-up lines and empty CD drives look like faults, so leave them out. The last line is shown so it can be judged.
+  K=$(printf '%s\n' "$K" | grep -viE 'timeout set to|regulatory|dev (sr|fd|loop)[0-9]|error source')
+  look() { m=$(printf '%s\n' "$K" | grep -iE "$2"); [ -n "$m" ] && flag "$1" "$3: $(printf '%s\n' "$m" | wc -l | tr -d ' ') log lines in 14 days, last: $(printf '%s\n' "$m" | tail -1 | sed 's/^.* kernel: //' | cut -c1-120)"; }
   look HIGH 'out of memory|oom-kill' 'Ran out of memory'
-  look HIGH 'i/o error|medium error|failed command|critical (target|medium)|nvme.*(timeout|reset)' 'Drive errors, so back up now'
-  look HIGH 'machine check|hardware error' 'Hardware errors'
+  look HIGH 'i/o error|medium error|failed command|critical medium|nvme.*(i/o.*timeout|resetting controller|controller is down)' 'Drive errors, so back up now'
+  look HIGH 'machine check events|\[hardware error\]' 'Hardware errors'
   look HIGH 'kernel panic|kernel bug at|oops:|soft lockup' 'System crashes'
   look MEDIUM 'NVRM: Xid|gpu hang|amdgpu.*(timeout|gpu reset)|nouveau.*(fault|failed)' 'Graphics driver errors'
   look MEDIUM 'firmware.*(failed|missing|not found)|failed to load firmware' 'Device firmware missing'
@@ -68,8 +70,8 @@ if has ip; then DEV=$(ip route 2>/dev/null | awk '/^default/{for(i=1;i<NF;i++) i
   if [ -z "$DEV" ]; then echo "- Network: none"; elif [ -d "/sys/class/net/$DEV/wireless" ]; then echo "- Network: Wi-Fi ($DEV)"; else echo "- Network: cable or virtual ($DEV)"; fi
   ip -br link 2>/dev/null | grep -qE '^(tun|wg|tailscale|ppp|CloudflareWARP)' && flag INFO "A VPN or tunnel is active. It can change speed, ping and DNS"; fi
 has rfkill && rfkill list 2>/dev/null | grep -qE 'blocked: yes' && flag MEDIUM "Wi-Fi or Bluetooth is switched off (rfkill)"
-try10() { [ -z "$2" ] && return; r=$(ping -c 10 -i 0.3 -W 1 "$2" 2>/dev/null); n=$(echo "$r" | awk '/packets transmitted/{print $4}'); echo "- $1 ping: ${n:-0} of 10 answered, worst $(echo "$r" | awk -F/ '/^round-trip|^rtt/{print $6}') ms"; [ "${n:-0}" -lt 9 ] && flag INFO "$1 answered ${n:-0} of 10 pings. Some devices ignore pings, so confirm it"; }
-if has ping; then try10 Router "$GW"; try10 Internet 1.1.1.1; else echo "- Ping: not installed, so the connection was not timed"; fi
+try10() { [ -z "$2" ] && return; r=$(ping -c 10 -i 0.3 -W 1 "$2" 2>/dev/null); n=$(echo "$r" | awk '/packets transmitted/{print $4}'); n=${n:-0}; w=$(echo "$r" | awk -F/ '/^round-trip|^rtt/{print $6}'); echo "- $1 ping: $n of 10 answered${w:+, worst $w ms}"; }
+if has ping; then try10 Router "$GW"; A=$n; try10 Internet 1.1.1.1; if [ "$n" -lt 9 ]; then flag INFO "Internet answered $n of 10 pings${GW:+, router $A}. Some networks ignore pings, so confirm it"; fi; else echo "- Ping: not installed, so the connection was not timed"; fi
 getent hosts example.com >/dev/null 2>&1 || flag HIGH "Names are not resolving (DNS)"
 [ "$VIRT" = wsl ] && flag INFO "This is Linux inside Windows. Run the Windows scan to check the computer itself"
 echo; echo "## Flags"; if [ -n "$FL" ]; then printf '%s' "$FL"; else echo "- Nothing stood out. That does not prove nothing is wrong"; fi
