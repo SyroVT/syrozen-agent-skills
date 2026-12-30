@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: finds-the-hidden-promise
+expected_outcome: |
+  Leads with the budget sheet promised to Priya before the 09:00 meeting, leaves out the newsletter and the settled venue question, spots that the vendor call cuts the study block to 90 minutes, and gives study steps with the direct link.

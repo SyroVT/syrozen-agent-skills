@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: drops-the-noise
+expected_outcome: |
+  Puts the permission change first as something to act on, includes the cheaper model, drops the funding news and the repeated region item, and either drops the rumour or labels it as one.
