@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: asks-once-when-nothing-is-set-up
+expected_outcome: |
+  Asks for goals, focus block, calendars and where promises are made in one message, says what is lost without each, and invents nothing.

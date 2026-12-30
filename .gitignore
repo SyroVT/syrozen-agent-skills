@@ -2,3 +2,4 @@
 .spark/
 .syrozen/
 *.local.md
+.day/

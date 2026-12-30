@@ -1,0 +1,42 @@
+{
+ "skill": "fuse",
+ "fields": [
+  {
+   "id": "stack",
+   "need": "required",
+   "ask": "What is the app built with, and where is it hosted?",
+   "find": "package.json, requirements.txt, hosting config files"
+  },
+  {
+   "id": "spend_ceiling",
+   "need": "required",
+   "ask": "What is the most you could accept paying in one bad month for AI, email, SMS and hosting together?",
+   "without": "I cannot set the total cap, which is the guard that saves you when the others fail."
+  },
+  {
+   "id": "normal_use",
+   "need": "required",
+   "ask": "What does your busiest real customer do in a day (messages, emails, uploads, exports)?",
+   "without": "limits would be guesses and could block real customers."
+  },
+  {
+   "id": "plan_limits",
+   "need": "optional",
+   "ask": "What does each plan or free trial allow?",
+   "find": "pricing page, plan or billing config",
+   "without": "I will not check that limits match what you sell."
+  },
+  {
+   "id": "test_env",
+   "need": "required",
+   "ask": "Where can I run the app with fake data (local, preview or staging)?",
+   "find": "README, package.json scripts, docker-compose files",
+   "without": "findings come from reading the code only, not from proving them."
+  },
+  {
+   "id": "may_fix",
+   "need": "required",
+   "ask": "Should I fix what is safe in the code, or only report?"
+  }
+ ]
+}
